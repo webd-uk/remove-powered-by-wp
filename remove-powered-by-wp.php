@@ -1,7 +1,8 @@
 <?php
 /*
  * Plugin Name: Remove "Powered by WordPress"
- * Version: 1.6.3
+ * Version: 1.6.4
+ * Requires PHP: 7.0
  * Plugin URI: https://webd.uk/product/support-us/
  * Description: Removes the WordPress credit on all default WordPress themes and inserts a widget area
  * Author: Webd Ltd
@@ -19,7 +20,7 @@ if (!class_exists('remove_powered_by_wp_class')) {
 
 	class remove_powered_by_wp_class {
 
-        const VERSION = '1.6.3';
+        const VERSION = '1.6.4';
 
         public static $rpbw_compatible_themes = array(
             'Inspiro' => 'inspiro',

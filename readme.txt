@@ -3,9 +3,9 @@ Contributors: domainsupport
 Donate link: https://webd.uk/product/support-us/
 Tags: twentytwentyone, twentytwenty, twentyseventeen, customize, modify
 Requires at least: 4.6
-Tested up to: 7.0
-Requires PHP: 5.6
-Stable tag: 1.6.3
+Tested up to: 7.2
+Requires PHP: 7.0
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,9 @@ Easily remove the WordPress credit on the default WordPress theme ...
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.6.4 =
+* Preparing for WordPress v7.2
 
 = 1.6.3 =
 * Fix a minor issue highlighted by "Plugin Check" code review and preparing for WordPress v7.0
@@ -212,5 +215,5 @@ Easily remove the WordPress credit on the default WordPress theme ...
 
 == Upgrade Notice ==
 
-= 1.6.3 =
-* Fix a minor issue highlighted by "Plugin Check" code review and preparing for WordPress v7.0
+= 1.6.4 =
+* Preparing for WordPress v7.2
