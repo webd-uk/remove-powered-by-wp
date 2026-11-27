@@ -11,19 +11,15 @@
  * Text Domain: remove-powered-by-wp
  */
 
-
-
 if (!defined('ABSPATH')) {
     exit('This isn\'t the page you\'re looking for. Move along, move along.');
 }
-
-
 
 if (!class_exists('remove_powered_by_wp_class')) {
 
 	class remove_powered_by_wp_class {
 
-        public static $version = '1.6.3';
+        const VERSION = '1.6.3';
 
         public static $rpbw_compatible_themes = array(
             'Inspiro' => 'inspiro',
@@ -486,25 +482,21 @@ if (!class_exists('remove_powered_by_wp_class')) {
 
                     	if (isset($wp_filter['neve_after_slot_component']->callbacks)) {
 
-                            foreach ($wp_filter['neve_after_slot_component']->callbacks as $callback_key => $callback_value) {
+                            foreach ($wp_filter['neve_after_slot_component']->callbacks as $priority => $callbacks) {
 
-                                foreach ($callback_value as $callback_array_key => $callback__array_value) {
+                                foreach ($callbacks as $registered_callback) {
 
-                                    if ('add_footer_component' === $callback__array_value['function'][1]) {
+                                    $callback = $registered_callback['function'];
 
-                                        unset($wp_filter['neve_after_slot_component']->callbacks[$callback_key]);
+                                    if (is_array($callback) && isset($callback[1]) && 'add_footer_component' === $callback[1]) {
+
+                                        remove_action('neve_after_slot_component', $callback, $priority);
 
                                     }
 
                                 }
 
                             }
-
-                    		if (!$wp_filter['neve_after_slot_component']->callbacks) {
-
-                    			unset($wp_filter['neve_after_slot_component']);
-
-		                    }
 
                     	}
 
@@ -906,11 +898,11 @@ if (!class_exists('remove_powered_by_wp_class')) {
 
         foreach (remove_powered_by_wp_class::$rpbw_compatible_themes as $key => $value) {
 
-            $theme_list[] = '<a href="' . add_query_arg('search', $value, admin_url('theme-install.php')) . '" title="' . esc_attr($key) . '">' .  esc_html($key) . '</a>';
+            $theme_list[] = '<a href="' . esc_url(add_query_arg('search', $value, admin_url('theme-install.php'))) . '" title="' . esc_attr($key) . '">' . esc_html($key) . '</a>';
 
         }
 
-        echo esc_html(' ' . implode(', ', $theme_list) . '.');
+        echo wp_kses(' ' . implode(', ', $theme_list) . '.', array('a' => array('href' => array(), 'title' => array())));
 
 ?></p>
 </div>
@@ -919,5 +911,3 @@ if (!class_exists('remove_powered_by_wp_class')) {
     }
 
 }
-
-?>
